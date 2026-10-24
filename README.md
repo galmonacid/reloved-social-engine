@@ -205,7 +205,11 @@ the six 9:16 final slides into a 12-second H.264 MP4 by default
 (`--slide-seconds` changes the per-slide time),
 then selects the first music result from Instagram's current authorized
 trending list and attaches it when publishing. Pass `--audio-id <id>` to pin a
-specific authorized track instead.
+specific authorized track instead. The same local MP4 is uploaded separately
+to TikTok through the Content Posting API. Instagram and TikTok publication are
+isolated: both are attempted, and a failure from one does not prevent the other
+attempt. The command exits non-zero after both attempts if either platform
+failed, so the scheduler still reports partial failures.
 
 Instagram's Audio API is only available with Facebook Login. For the Reel
 runner, the account must be linked to a Facebook Page and the Reel calls use
@@ -217,9 +221,48 @@ token cannot be used for this flow. `INSTAGRAM_ACCESS_TOKEN` remains the token
 for the carousel and weekly Instagram Login runners. The authorized API
 catalog can differ from the audio visible in the Instagram app.
 
+For TikTok, register a TikTok developer app, enable Direct Post, obtain approval
+for the `video.publish` scope, and authorize
+[`@relovedgiveandfind`](https://www.tiktok.com/@relovedgiveandfind). Configure:
+
+```bash
+export TIKTOK_CLIENT_KEY="<TikTok client key>"
+export TIKTOK_CLIENT_SECRET="<TikTok client secret>"
+export TIKTOK_REFRESH_TOKEN="<user refresh token with video.publish>"
+export TIKTOK_PRIVACY_LEVEL="PUBLIC_TO_EVERYONE"
+# Optional safety override; this already defaults to the intended account:
+export TIKTOK_EXPECTED_USERNAME="relovedgiveandfind"
+```
+
+The runner queries current creator information before every upload, refuses a
+token for another username, checks that the selected privacy level is currently
+available, validates the account's duration limit, labels the generated video
+as AI-generated, and records the result in `tiktok_publication.json`. Comments,
+Duet, and Stitch default off; enable them per run with
+`--tiktok-allow-comments`, `--tiktok-allow-duet`, and
+`--tiktok-allow-stitch`. ReLoved is marked as the creator's own promoted
+organisation by default; use `--no-tiktok-brand-organic` only when that
+disclosure is not applicable, and `--tiktok-branded-content` for a paid
+third-party partnership.
+
+TikTok user access tokens expire after 24 hours. The runner therefore refreshes
+them automatically and atomically persists rotated credentials in
+`~/.config/reloved-social-engine/tiktok-token.json` with mode `0600`. Override
+that location with `TIKTOK_TOKEN_PATH` or `--tiktok-token-path`. A static
+`TIKTOK_ACCESS_TOKEN` remains supported only as a fallback when none of the
+three refresh-flow variables above is configured.
+TikTok also requires a compliant posting UI with explicit creator control and
+consent, and unaudited clients are restricted to `SELF_ONLY`. Do not run
+unattended public posting until the TikTok client has passed audit and the
+required consent/selection experience is in place. See TikTok's
+[Direct Post guide](https://developers.tiktok.com/docs/en/content-posting-api-reference-direct-post),
+[sharing guidelines](https://developers.tiktok.com/docs/en/content-sharing-guidelines),
+and [token management guide](https://developers.tiktok.com/docs/en/oauth-user-access-token-management).
+
 Both commands support `--dry-run`, `--force`, and `--resume-job`. Only resume a
 job generated with the Milton Keynes campaign configuration. A successful
-Reel writes `instagram_reel_publication.json`; the carousel continues to write
+Instagram Reel writes `instagram_reel_publication.json`, a submitted TikTok
+video writes `tiktok_publication.json`, and the carousel continues to write
 `instagram_publication.json`.
 
 Use `reloved create --force` only when deliberately creating a timestamped

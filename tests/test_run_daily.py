@@ -107,6 +107,8 @@ def test_daily_reel_full_run_renders_and_publishes_one_post(tmp_path, monkeypatc
         "INSTAGRAM_FACEBOOK_USER_ACCESS_TOKEN": "facebook-user-token",
         "FIREBASE_PROJECT_ID": "reloved-project",
         "FIREBASE_HOSTING_SITE": "reloved-social-media",
+        "TIKTOK_ACCESS_TOKEN": "tiktok-token",
+        "TIKTOK_PRIVACY_LEVEL": "PUBLIC_TO_EVERYONE",
     }.items():
         monkeypatch.setenv(name, value)
 
@@ -137,6 +139,7 @@ def test_daily_reel_full_run_renders_and_publishes_one_post(tmp_path, monkeypatc
         return path
 
     published = []
+    tiktok_published = []
     monkeypatch.setattr(daily, "InstagramPublisher", Publisher)
     monkeypatch.setattr(daily, "generate_post_images", generate)
     monkeypatch.setattr(daily, "render_reel_video", render)
@@ -149,14 +152,28 @@ def test_daily_reel_full_run_renders_and_publishes_one_post(tmp_path, monkeypatc
         lambda job, post_id, url, audio, publisher: published.append((post_id, audio))
         or {"media_id": "media-1"},
     )
+    monkeypatch.setattr(daily, "TikTokPublisher", lambda *args, **kwargs: object())
+    monkeypatch.setattr(
+        daily,
+        "publish_tiktok_post",
+        lambda job, post_id, publisher, privacy, **kwargs: tiktok_published.append(
+            (post_id, privacy)
+        )
+        or {
+            "creator_username": "relovedgiveandfind",
+            "publish_id": "publish-1",
+            "status": "PUBLISH_COMPLETE",
+        },
+    )
 
     assert daily.main(["--date", "2026-10-06", "--jobs-dir", str(jobs)]) == 0
     assert len(published) == 1
     assert published[0][1]["audio_id"] == "audio-1"
+    assert tiktok_published == [(published[0][0], "PUBLIC_TO_EVERYONE")]
 
 
 @pytest.mark.parametrize("failure_stage", ["account", "audio"])
-def test_reel_auth_failure_creates_no_job(tmp_path, monkeypatch, failure_stage):
+def test_reel_check_auth_failure_creates_no_job(tmp_path, monkeypatch, failure_stage):
     daily = load_script("run_daily_reel")
     for name in (
         "OPENAI_API_KEY", "INSTAGRAM_USER_ID", "INSTAGRAM_FACEBOOK_PAGE_ACCESS_TOKEN",
@@ -177,14 +194,86 @@ def test_reel_auth_failure_creates_no_job(tmp_path, monkeypatch, failure_stage):
             raise daily.InstagramPublishError("User token expired")
 
     monkeypatch.setattr(daily, "InstagramPublisher", Publisher)
+    monkeypatch.setattr(daily, "_check_tiktok_auth", lambda args: {})
     jobs = tmp_path / "jobs"
-    assert daily.main(["--jobs-dir", str(jobs)]) == 2
+    assert daily.main(["--jobs-dir", str(jobs), "--check-auth"]) == 2
     assert not jobs.exists()
 
 
 def test_reel_check_auth_creates_no_job(tmp_path, monkeypatch):
     daily = load_script("run_daily_reel")
     monkeypatch.setattr(daily, "check_auth", lambda args: (object(), {"audio_id": "audio-1"}))
+    monkeypatch.setattr(daily, "_check_tiktok_auth", lambda args: {})
     jobs = tmp_path / "jobs"
     assert daily.main(["--jobs-dir", str(jobs), "--check-auth"]) == 0
     assert not jobs.exists()
+
+
+@pytest.mark.parametrize("failed_platform", ["instagram", "tiktok"])
+def test_daily_reel_attempts_other_platform_after_one_fails(
+    tmp_path, monkeypatch, failed_platform
+):
+    daily = load_script("run_daily_reel")
+    jobs = tmp_path / "jobs"
+    monkeypatch.setenv("OPENAI_API_KEY", "openai-test")
+
+    def generate(job_file, post_id, model, quality):
+        raw = Path(job_file).parent / "assets" / post_id / "raw"
+        raw.mkdir(parents=True)
+        paths = []
+        for index in range(1, 7):
+            path = raw / f"slide-{index}.png"
+            Image.new("RGB", (800, 800), "white").save(path)
+            paths.append(path)
+        return paths
+
+    def render(job_file, post_id, seconds):
+        path = Path(job_file).parent / "assets" / post_id / "reel" / "reel.mp4"
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"video")
+        return path
+
+    attempted = []
+
+    def publish_instagram(*args):
+        attempted.append("instagram")
+        if failed_platform == "instagram":
+            raise daily.InstagramPublishError("Instagram unavailable")
+
+    def publish_tiktok(*args):
+        attempted.append("tiktok")
+        if failed_platform == "tiktok":
+            raise daily.TikTokPublishError("TikTok unavailable")
+
+    monkeypatch.setattr(daily, "generate_post_images", generate)
+    monkeypatch.setattr(daily, "render_reel_video", render)
+    monkeypatch.setattr(daily, "_publish_instagram", publish_instagram)
+    monkeypatch.setattr(daily, "_publish_tiktok", publish_tiktok)
+
+    assert daily.main(["--date", "2026-10-07", "--jobs-dir", str(jobs)]) == 2
+    assert attempted == ["instagram", "tiktok"]
+
+
+def test_daily_reel_platform_helpers_skip_existing_receipts(tmp_path, monkeypatch):
+    daily = load_script("run_daily_reel")
+    job_file = tmp_path / "daily_plan.json"
+    post_id = "post-1"
+    asset_dir = tmp_path / "assets" / post_id
+    asset_dir.mkdir(parents=True)
+    (asset_dir / "instagram_reel_publication.json").write_text("{}\n")
+    (asset_dir / "tiktok_publication.json").write_text("{}\n")
+
+    monkeypatch.setattr(
+        daily,
+        "InstagramPublisher",
+        lambda *args, **kwargs: pytest.fail("Instagram should not be initialized"),
+    )
+    monkeypatch.setattr(
+        daily,
+        "TikTokPublisher",
+        lambda *args, **kwargs: pytest.fail("TikTok should not be initialized"),
+    )
+    args = daily.parser().parse_args([])
+
+    daily._publish_instagram(job_file, post_id, args)
+    daily._publish_tiktok(job_file, post_id, args)

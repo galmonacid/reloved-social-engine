@@ -1,4 +1,4 @@
-"""Generate six ReLoved slides, render a video, and publish a Reel with trending audio."""
+"""Generate a ReLoved video and independently publish it to Instagram and TikTok."""
 
 from __future__ import annotations
 
@@ -16,10 +16,19 @@ from reloved_engine.instagram import (
     InstagramPublisher,
     InstagramPublishError,
     publish_reel_post,
+    reel_publication_receipt_path,
 )
 from reloved_engine.jobs import JobError, create_daily_job, load_job, review_post
 from reloved_engine.market_config import TARGET_CITY
 from reloved_engine.reel import ReelRenderError, reel_video_path, render_reel_video
+from reloved_engine.tiktok import (
+    DEFAULT_TOKEN_PATH,
+    TikTokPublisher,
+    TikTokPublishError,
+    TikTokTokenManager,
+    publish_tiktok_post,
+)
+from reloved_engine.tiktok import publication_receipt_path as tiktok_publication_receipt_path
 
 DEFAULT_NOTE = f"Automatically approved for {TARGET_CITY} by scripts/run_daily_reel.py"
 
@@ -27,8 +36,8 @@ DEFAULT_NOTE = f"Automatically approved for {TARGET_CITY} by scripts/run_daily_r
 def parser() -> argparse.ArgumentParser:
     command = argparse.ArgumentParser(
         description=(
-            f"Generate, host, and publish one daily {TARGET_CITY} Reel with trending "
-            "Instagram audio."
+            f"Generate and publish one daily {TARGET_CITY} video independently to "
+            "Instagram and TikTok."
         )
     )
     command.add_argument("--date", help="Job date in YYYY-MM-DD (defaults to today UTC)")
@@ -56,6 +65,34 @@ def parser() -> argparse.ArgumentParser:
         default=os.environ.get("INSTAGRAM_GRAPH_API_VERSION", DEFAULT_GRAPH_API_VERSION),
     )
     command.add_argument(
+        "--tiktok-privacy-level",
+        default=os.environ.get("TIKTOK_PRIVACY_LEVEL", ""),
+        help="TikTok creator privacy option; must be explicitly configured",
+    )
+    command.add_argument(
+        "--tiktok-expected-username",
+        default=os.environ.get("TIKTOK_EXPECTED_USERNAME", "relovedgiveandfind"),
+        help="Refuse to publish if the TikTok token belongs to a different creator",
+    )
+    command.add_argument(
+        "--tiktok-token-path",
+        default=os.environ.get("TIKTOK_TOKEN_PATH", str(DEFAULT_TOKEN_PATH)),
+        help="Private cache used for refreshed TikTok access and refresh tokens",
+    )
+    command.add_argument("--tiktok-allow-comments", action="store_true")
+    command.add_argument("--tiktok-allow-duet", action="store_true")
+    command.add_argument("--tiktok-allow-stitch", action="store_true")
+    command.add_argument(
+        "--tiktok-branded-content",
+        action="store_true",
+        help="Mark the video as paid third-party branded content",
+    )
+    command.add_argument(
+        "--no-tiktok-brand-organic",
+        action="store_true",
+        help="Do not mark the video as promoting the creator's own organisation",
+    )
+    command.add_argument(
         "--dry-run",
         action="store_true",
         help="Create, approve, and plan only; make no external calls or video",
@@ -68,11 +105,9 @@ def parser() -> argparse.ArgumentParser:
 
 
 def run(args: argparse.Namespace) -> Path:
-    publisher = None
-    audio = {}
-    if not args.dry_run or args.check_auth:
-        publisher, audio = check_auth(args)
     if args.check_auth:
+        check_auth(args)
+        _check_tiktok_auth(args)
         print("Authentication checks passed; no content was created or published.")
         return Path(args.jobs_dir)
     resume = bool(args.resume_job)
@@ -93,6 +128,7 @@ def run(args: argparse.Namespace) -> Path:
         print("Dry run complete: no images, video, Firebase deployment, or Reel was created.")
         return job_file
 
+    _required_secret("OPENAI_API_KEY")
     post_id = load_job(job_file)["posts"][0]["id"]
     video_path = reel_video_path(job_file, post_id)
     if resume and video_path.is_file():
@@ -114,6 +150,55 @@ def run(args: argparse.Namespace) -> Path:
             f"and Reel video {video_path}"
         )
 
+    failures: list[str] = []
+    try:
+        _publish_instagram(job_file, post_id, args)
+    except (FirebaseHostingError, InstagramPublishError, JobError, ValueError) as error:
+        failures.append(f"Instagram: {error}")
+        print(f"Instagram publication failed: {error}", file=sys.stderr)
+
+    try:
+        _publish_tiktok(job_file, post_id, args)
+    except (TikTokPublishError, JobError, ValueError) as error:
+        failures.append(f"TikTok: {error}")
+        print(f"TikTok publication failed: {error}", file=sys.stderr)
+
+    if failures:
+        raise DailyPublishingError("; ".join(failures))
+    return job_file
+
+
+class DailyPublishingError(RuntimeError):
+    """Raised after every platform has been attempted and one or more failed."""
+
+
+def _publish_instagram(job_file: Path, post_id: str, args: argparse.Namespace) -> None:
+    receipt_path = reel_publication_receipt_path(job_file, post_id)
+    if receipt_path.exists():
+        print(f"Instagram Reel already published; preserving receipt {receipt_path}")
+        return
+    instagram_user_id = _required_secret("INSTAGRAM_USER_ID")
+    instagram_token = _required_facebook_token(
+        "INSTAGRAM_FACEBOOK_PAGE_ACCESS_TOKEN", "Page"
+    )
+    audio_token = _required_facebook_token(
+        "INSTAGRAM_FACEBOOK_USER_ACCESS_TOKEN", "User"
+    )
+    _require_firebase(args)
+    publisher = InstagramPublisher(
+        instagram_user_id,
+        instagram_token,
+        args.instagram_api_version,
+        graph_root=FACEBOOK_GRAPH_ROOT,
+        audio_access_token=audio_token,
+    )
+    account = publisher.account()
+    print(f"Verified Instagram account: {account.get('username', account.get('id'))}")
+    audio = (
+        {"audio_id": args.audio_id, "audio_type": "music"}
+        if args.audio_id
+        else publisher.trending_audio("music")
+    )
     video_url = deploy_instagram_reel(
         job_file, post_id, args.firebase_project, args.firebase_site
     )
@@ -121,10 +206,63 @@ def run(args: argparse.Namespace) -> Path:
     receipt = publish_reel_post(job_file, post_id, video_url, audio, publisher)
     title = audio.get("title") or audio["audio_id"]
     print(
-        f"Published daily {TARGET_CITY} Reel with audio {title}: "
+        f"Published daily {TARGET_CITY} Instagram Reel with audio {title}: "
         f"{receipt.get('permalink') or receipt['media_id']}"
     )
-    return job_file
+
+
+def _publish_tiktok(job_file: Path, post_id: str, args: argparse.Namespace) -> None:
+    receipt_path = tiktok_publication_receipt_path(job_file, post_id)
+    if receipt_path.exists():
+        print(f"TikTok video already submitted; preserving receipt {receipt_path}")
+        return
+    privacy_level = args.tiktok_privacy_level.strip()
+    if not privacy_level:
+        raise JobError("TIKTOK_PRIVACY_LEVEL or --tiktok-privacy-level is required")
+    publisher = TikTokPublisher(
+        _tiktok_access_token(args),
+        expected_username=args.tiktok_expected_username,
+    )
+    receipt = publish_tiktok_post(
+        job_file,
+        post_id,
+        publisher,
+        privacy_level,
+        duration_seconds=6 * args.slide_seconds,
+        allow_comment=args.tiktok_allow_comments,
+        allow_duet=args.tiktok_allow_duet,
+        allow_stitch=args.tiktok_allow_stitch,
+        brand_organic=not args.no_tiktok_brand_organic,
+        branded_content=args.tiktok_branded_content,
+    )
+    print(
+        f"Submitted daily {TARGET_CITY} TikTok video as "
+        f"@{receipt['creator_username']}: {receipt['publish_id']} ({receipt['status']})"
+    )
+
+
+def _tiktok_access_token(args: argparse.Namespace) -> str:
+    client_key = os.environ.get("TIKTOK_CLIENT_KEY", "").strip()
+    client_secret = os.environ.get("TIKTOK_CLIENT_SECRET", "").strip()
+    refresh_token = os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()
+    if client_key or client_secret or refresh_token:
+        return TikTokTokenManager(
+            client_key,
+            client_secret,
+            refresh_token,
+            token_path=args.tiktok_token_path,
+        ).access_token()
+    return _required_secret("TIKTOK_ACCESS_TOKEN")
+
+
+def _check_tiktok_auth(args: argparse.Namespace) -> dict:
+    publisher = TikTokPublisher(
+        _tiktok_access_token(args),
+        expected_username=args.tiktok_expected_username,
+    )
+    creator = publisher.creator_info()
+    print(f"Verified TikTok account: @{creator['creator_username']}")
+    return creator
 
 
 def check_auth(args: argparse.Namespace) -> tuple[InstagramPublisher, dict]:
