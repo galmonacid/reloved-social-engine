@@ -35,15 +35,6 @@ fi
 
 {
     echo "[$(date)] Scheduled run started; waiting $delay_seconds seconds."
-    if [[ "${RELOVED_SCHEDULE_TEST:-0}" != "1" ]]; then
-        "$PYTHON_PATH" "$SCRIPT_PATH" --check-auth
-        auth_status=$?
-        if (( auth_status != 0 )); then
-            echo "[$(date)] Authentication preflight failed with status $auth_status; renew the Meta credentials in .env."
-            /usr/bin/osascript -e 'display notification "Publishing is blocked. Check scheduled_reels.log and renew the Meta credentials in .env." with title "ReLoved publishing failed"' || true
-            exit "$auth_status"
-        fi
-    fi
     sleep "$delay_seconds"
 
     "$PYTHON_PATH" "$SCRIPT_PATH" "${run_args[@]}"
