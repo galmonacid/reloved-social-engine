@@ -126,7 +126,9 @@ class TikTokTokenManager:
         try:
             payload = json.loads(self.token_path.read_text(encoding="utf-8"))
         except (OSError, ValueError) as error:
-            raise TikTokPublishError(f"Cannot read TikTok token cache: {self.token_path}") from error
+            raise TikTokPublishError(
+                f"Cannot read TikTok token cache: {self.token_path}"
+            ) from error
         return payload if isinstance(payload, dict) else None
 
     def _write_cache(self, payload: dict[str, Any]) -> None:
@@ -139,7 +141,7 @@ def publication_receipt_path(job_file: str | Path, post_id: str) -> Path:
 
 
 class TikTokPublisher:
-    """Small client for TikTok's Direct Post file-upload workflow."""
+    """Client for TikTok's draft-upload and explicitly confirmed Direct Post flows."""
 
     def __init__(
         self,
@@ -169,7 +171,9 @@ class TikTokPublisher:
         data = self._post_json("/v2/post/publish/creator_info/query/", {})
         username = data.get("creator_username")
         if not isinstance(username, str) or username.lower().lstrip("@") != self.expected_username:
-            actual = f"@{username}" if isinstance(username, str) and username else "an unknown account"
+            actual = (
+                f"@{username}" if isinstance(username, str) and username else "an unknown account"
+            )
             raise TikTokPublishError(
                 f"TikTok token is authorized for {actual}, expected @{self.expected_username}"
             )
@@ -261,6 +265,49 @@ class TikTokPublisher:
             "creator_username": creator["creator_username"],
         }
 
+    def upload_video_draft(self, video_path: str | Path) -> dict[str, Any]:
+        """Upload an MP4 to the creator's TikTok inbox for review and posting."""
+        path = Path(video_path)
+        if not path.is_file() or path.suffix.lower() != ".mp4":
+            raise JobError(f"TikTok video must be an existing MP4: {path}")
+        size = path.stat().st_size
+        if size <= 0 or size > MAX_VIDEO_SIZE:
+            raise JobError("TikTok video size must be between 1 byte and 4 GiB")
+
+        creator = self.creator_info()
+        chunk_size, chunk_count = _chunk_plan(size)
+        initialized = self._post_json(
+            "/v2/post/publish/inbox/video/init/",
+            {
+                "source_info": {
+                    "source": "FILE_UPLOAD",
+                    "video_size": size,
+                    "chunk_size": chunk_size,
+                    "total_chunk_count": chunk_count,
+                }
+            },
+        )
+        publish_id = initialized.get("publish_id")
+        upload_url = initialized.get("upload_url")
+        if not isinstance(publish_id, str) or not publish_id:
+            raise TikTokPublishError("TikTok did not return a draft upload publish_id")
+        if not isinstance(upload_url, str) or not upload_url.startswith("https://"):
+            raise TikTokPublishError("TikTok did not return a valid draft upload URL")
+
+        self._upload(path, upload_url, size, chunk_size, chunk_count)
+        status = self._wait_for_status(
+            publish_id, {"SEND_TO_USER_INBOX", "PUBLISH_COMPLETE", "FAILED"}
+        )
+        if status.get("status") == "FAILED":
+            reason = status.get("fail_reason") or "unknown reason"
+            raise TikTokPublishError(f"TikTok draft {publish_id} failed: {reason}")
+        return {
+            "publish_id": publish_id,
+            "status": status.get("status", "PROCESSING_UPLOAD"),
+            "publicly_available_post_ids": status.get("publicaly_available_post_id", []),
+            "creator_username": creator["creator_username"],
+        }
+
     def _upload(
         self, path: Path, upload_url: str, size: int, chunk_size: int, chunk_count: int
     ) -> None:
@@ -271,14 +318,18 @@ class TikTokPublisher:
                 length = remaining if index + 1 == chunk_count else min(chunk_size, remaining)
                 chunk = video.read(length)
                 if len(chunk) != length:
-                    raise TikTokPublishError("Could not read the complete TikTok video upload chunk")
+                    raise TikTokPublishError(
+                        "Could not read the complete TikTok video upload chunk"
+                    )
                 headers = {
                     "Content-Type": "video/mp4",
                     "Content-Length": str(length),
                     "Content-Range": f"bytes {offset}-{offset + length - 1}/{size}",
                 }
                 try:
-                    response = self.session.put(upload_url, data=chunk, headers=headers, timeout=120)
+                    response = self.session.put(
+                        upload_url, data=chunk, headers=headers, timeout=120
+                    )
                     response.raise_for_status()
                 except requests.RequestException as error:
                     raise TikTokPublishError(
@@ -286,13 +337,13 @@ class TikTokPublisher:
                     ) from error
                 offset += length
 
-    def _wait_for_status(self, publish_id: str) -> dict[str, Any]:
+    def _wait_for_status(
+        self, publish_id: str, final_statuses: set[str] = FINAL_STATUSES
+    ) -> dict[str, Any]:
         latest: dict[str, Any] = {"status": "PROCESSING_UPLOAD"}
         for attempt in range(self.max_status_checks):
-            latest = self._post_json(
-                "/v2/post/publish/status/fetch/", {"publish_id": publish_id}
-            )
-            if latest.get("status") in FINAL_STATUSES:
+            latest = self._post_json("/v2/post/publish/status/fetch/", {"publish_id": publish_id})
+            if latest.get("status") in final_statuses:
                 return latest
             if attempt + 1 < self.max_status_checks:
                 self.sleep(self.poll_interval)
@@ -314,11 +365,12 @@ class TikTokPublisher:
             raise TikTokPublishError("TikTok API returned an invalid response")
         error_payload = body.get("error")
         if isinstance(error_payload, dict) and error_payload.get("code") != "ok":
-            message = str(error_payload.get("message") or error_payload.get("code") or "unknown error")
+            code = str(error_payload.get("code") or "unknown_error")
+            message = str(error_payload.get("message") or code)
             log_id = error_payload.get("log_id") or error_payload.get("logid")
             suffix = f" (log {log_id})" if log_id else ""
             raise TikTokPublishError(
-                f"TikTok API rejected the request: {self._redact(message)}{suffix}"
+                f"TikTok API rejected the request [{code}]: {self._redact(message)}{suffix}"
             )
         try:
             response.raise_for_status()
@@ -372,6 +424,33 @@ def publish_tiktok_post(
         "creator_username": result["creator_username"],
         "published_at": datetime.now(timezone.utc).isoformat(),
         "privacy_level": privacy_level,
+        **result,
+    }
+    _atomic_write(receipt_path, receipt)
+    return receipt
+
+
+def upload_tiktok_draft(
+    job_file: str | Path,
+    post_id: str,
+    publisher: TikTokPublisher,
+    *,
+    allow_republish: bool = False,
+) -> dict[str, Any]:
+    """Upload a Reel for creator review and save an idempotency receipt."""
+    receipt_path = publication_receipt_path(job_file, post_id)
+    if receipt_path.exists() and not allow_republish:
+        raise JobError(
+            f"TikTok delivery already recorded at {receipt_path}; "
+            "a second upload must be explicitly implemented"
+        )
+    result = publisher.upload_video_draft(reel_video_path(job_file, post_id))
+    receipt = {
+        "version": 1,
+        "post_id": post_id,
+        "delivery_mode": "UPLOAD_DRAFT",
+        "creator_username": result["creator_username"],
+        "uploaded_at": datetime.now(timezone.utc).isoformat(),
         **result,
     }
     _atomic_write(receipt_path, receipt)

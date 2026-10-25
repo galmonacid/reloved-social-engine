@@ -9,6 +9,7 @@ from reloved_engine.tiktok import (
     TikTokPublishError,
     TikTokTokenManager,
     publish_tiktok_post,
+    upload_tiktok_draft,
 )
 
 
@@ -100,17 +101,89 @@ def test_tiktok_direct_post_uploads_video_and_checks_status(tmp_path):
     assert init["post_info"]["brand_organic_toggle"] is True
 
 
+def test_tiktok_uploads_reviewable_draft(tmp_path):
+    video = tmp_path / "reel.mp4"
+    video.write_bytes(b"video-content")
+    session = Session(
+        [
+            creator_payload(),
+            {
+                "data": {
+                    "publish_id": "draft-1",
+                    "upload_url": "https://upload.example.test/video",
+                },
+                "error": {"code": "ok", "message": ""},
+            },
+            {
+                "data": {"status": "SEND_TO_USER_INBOX"},
+                "error": {"code": "ok", "message": ""},
+            },
+        ]
+    )
+    publisher = TikTokPublisher("secret-token", session=session, poll_interval=0)
+
+    result = publisher.upload_video_draft(video)
+
+    assert result["publish_id"] == "draft-1"
+    assert result["status"] == "SEND_TO_USER_INBOX"
+    assert session.posts[1][0].endswith("/v2/post/publish/inbox/video/init/")
+    assert "post_info" not in session.posts[1][1]["json"]
+    assert len(session.puts) == 1
+
+
+def test_tiktok_api_error_includes_machine_code():
+    session = Session(
+        [
+            {
+                "data": {},
+                "error": {
+                    "code": "unaudited_client_can_only_post_to_private_accounts",
+                    "message": "Review integration guidelines",
+                    "log_id": "log-1",
+                },
+            }
+        ]
+    )
+    publisher = TikTokPublisher("secret-token", session=session)
+
+    with pytest.raises(
+        TikTokPublishError,
+        match="unaudited_client_can_only_post_to_private_accounts",
+    ):
+        publisher.creator_info()
+
+
+def test_tiktok_draft_receipt_is_idempotent(tmp_path):
+    job_file = create_daily_job(tmp_path / "jobs", "2026-10-09", seed=1)
+    post_id = load_job(job_file)["posts"][0]["id"]
+    review_post(job_file, post_id, "APPROVED", "test")
+    video = Path(job_file).parent / "assets" / post_id / "reel" / "reel.mp4"
+    video.parent.mkdir(parents=True)
+    video.write_bytes(b"video")
+
+    class Publisher:
+        def upload_video_draft(self, *args, **kwargs):
+            return {
+                "publish_id": "draft-1",
+                "status": "SEND_TO_USER_INBOX",
+                "publicly_available_post_ids": [],
+                "creator_username": "relovedgiveandfind",
+            }
+
+    receipt = upload_tiktok_draft(job_file, post_id, Publisher())
+    assert receipt["delivery_mode"] == "UPLOAD_DRAFT"
+
+    with pytest.raises(JobError, match="already recorded"):
+        upload_tiktok_draft(job_file, post_id, Publisher())
+
+
 def test_tiktok_refuses_token_for_another_profile(tmp_path):
     video = tmp_path / "reel.mp4"
     video.write_bytes(b"video")
-    publisher = TikTokPublisher(
-        "secret-token", session=Session([creator_payload("someone_else")])
-    )
+    publisher = TikTokPublisher("secret-token", session=Session([creator_payload("someone_else")]))
 
     with pytest.raises(TikTokPublishError, match="expected @relovedgiveandfind"):
-        publisher.publish_video(
-            video, "title", "PUBLIC_TO_EVERYONE", duration_seconds=12
-        )
+        publisher.publish_video(video, "title", "PUBLIC_TO_EVERYONE", duration_seconds=12)
 
 
 def test_tiktok_receipt_is_idempotent(tmp_path):

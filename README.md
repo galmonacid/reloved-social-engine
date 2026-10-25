@@ -206,7 +206,9 @@ the six 9:16 final slides into a 12-second H.264 MP4 by default
 then selects the first music result from Instagram's current authorized
 trending list and attaches it when publishing. Pass `--audio-id <id>` to pin a
 specific authorized track instead. The same local MP4 is uploaded separately
-to TikTok through the Content Posting API. Instagram and TikTok publication are
+to the TikTok inbox as a reviewable draft through the Content Posting API. Open
+the TikTok inbox, edit its post settings, and publish it in TikTok. Instagram
+and TikTok delivery are
 isolated: both are attempted, and a failure from one does not prevent the other
 attempt. The command exits non-zero after both attempts if either platform
 failed, so the scheduler still reports partial failures.
@@ -221,24 +223,24 @@ token cannot be used for this flow. `INSTAGRAM_ACCESS_TOKEN` remains the token
 for the carousel and weekly Instagram Login runners. The authorized API
 catalog can differ from the audio visible in the Instagram app.
 
-For TikTok, register a TikTok developer app, enable Direct Post, obtain approval
-for the `video.publish` scope, and authorize
+For TikTok, register a TikTok developer app, enable Content Posting, obtain
+approval for the `video.upload` scope, and authorize
 [`@relovedgiveandfind`](https://www.tiktok.com/@relovedgiveandfind). Configure:
 
 ```bash
 export TIKTOK_CLIENT_KEY="<TikTok client key>"
 export TIKTOK_CLIENT_SECRET="<TikTok client secret>"
-export TIKTOK_REFRESH_TOKEN="<user refresh token with video.publish>"
-export TIKTOK_PRIVACY_LEVEL="PUBLIC_TO_EVERYONE"
+export TIKTOK_REFRESH_TOKEN="<user refresh token with video.upload>"
+export TIKTOK_DELIVERY_MODE="UPLOAD_DRAFT"
 # Optional safety override; this already defaults to the intended account:
 export TIKTOK_EXPECTED_USERNAME="relovedgiveandfind"
 ```
 
 The runner queries current creator information before every upload, refuses a
-token for another username, checks that the selected privacy level is currently
-available, validates the account's duration limit, labels the generated video
-as AI-generated, and records the result in `tiktok_publication.json`. Comments,
-Duet, and Stitch default off; enable them per run with
+token for another username, sends the video to the creator's TikTok inbox, and
+records the result in `tiktok_publication.json`. The creator completes the
+caption, disclosure, privacy, and interaction selections in TikTok. Comments,
+Duet, and Stitch for the optional Direct Post mode default off; enable them per run with
 `--tiktok-allow-comments`, `--tiktok-allow-duet`, and
 `--tiktok-allow-stitch`. ReLoved is marked as the creator's own promoted
 organisation by default; use `--no-tiktok-brand-organic` only when that
@@ -251,10 +253,13 @@ them automatically and atomically persists rotated credentials in
 that location with `TIKTOK_TOKEN_PATH` or `--tiktok-token-path`. A static
 `TIKTOK_ACCESS_TOKEN` remains supported only as a fallback when none of the
 three refresh-flow variables above is configured.
-TikTok also requires a compliant posting UI with explicit creator control and
-consent, and unaudited clients are restricted to `SELF_ONLY`. Do not run
-unattended public posting until the TikTok client has passed audit and the
-required consent/selection experience is in place. See TikTok's
+Direct Post remains available only for a future audited, creator-facing UI. It
+must be selected explicitly with `--tiktok-delivery-mode DIRECT_POST`, and each
+reviewed video requires `--tiktok-confirm-direct-post`; its privacy cannot be
+silently defaulted. TikTok requires a compliant posting UI with explicit
+creator control and consent, and unaudited clients are restricted to
+`SELF_ONLY`. ReLoved's internal account-management use case is not eligible for
+unattended public Direct Post under TikTok's current guidelines. See TikTok's
 [Direct Post guide](https://developers.tiktok.com/docs/en/content-posting-api-reference-direct-post),
 [sharing guidelines](https://developers.tiktok.com/docs/en/content-sharing-guidelines),
 and [token management guide](https://developers.tiktok.com/docs/en/oauth-user-access-token-management).

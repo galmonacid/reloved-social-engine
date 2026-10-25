@@ -27,6 +27,7 @@ from reloved_engine.tiktok import (
     TikTokPublishError,
     TikTokTokenManager,
     publish_tiktok_post,
+    upload_tiktok_draft,
 )
 from reloved_engine.tiktok import publication_receipt_path as tiktok_publication_receipt_path
 
@@ -44,8 +45,12 @@ def parser() -> argparse.ArgumentParser:
     command.add_argument("--resume-job", help="Resume an approved daily Reel job")
     command.add_argument("--seed", type=int, help="Seed for reproducible post selection")
     command.add_argument("--jobs-dir", default="jobs", help="Job storage directory")
-    command.add_argument("--force", action="store_true", help="Create a revision if the date exists")
-    command.add_argument("--model", default=os.environ.get("OPENAI_IMAGE_MODEL", DEFAULT_IMAGE_MODEL))
+    command.add_argument(
+        "--force", action="store_true", help="Create a revision if the date exists"
+    )
+    command.add_argument(
+        "--model", default=os.environ.get("OPENAI_IMAGE_MODEL", DEFAULT_IMAGE_MODEL)
+    )
     command.add_argument(
         "--quality", default=os.environ.get("OPENAI_IMAGE_QUALITY", DEFAULT_IMAGE_QUALITY)
     )
@@ -56,13 +61,22 @@ def parser() -> argparse.ArgumentParser:
         default="",
         help="Use a specific authorized audio ID instead of the first trending music result",
     )
-    command.add_argument(
-        "--firebase-project", default=os.environ.get("FIREBASE_PROJECT_ID", "")
-    )
+    command.add_argument("--firebase-project", default=os.environ.get("FIREBASE_PROJECT_ID", ""))
     command.add_argument("--firebase-site", default=os.environ.get("FIREBASE_HOSTING_SITE", ""))
     command.add_argument(
         "--instagram-api-version",
         default=os.environ.get("INSTAGRAM_GRAPH_API_VERSION", DEFAULT_GRAPH_API_VERSION),
+    )
+    command.add_argument(
+        "--tiktok-delivery-mode",
+        choices=("UPLOAD_DRAFT", "DIRECT_POST"),
+        default=os.environ.get("TIKTOK_DELIVERY_MODE", "UPLOAD_DRAFT"),
+        help="Upload a reviewable draft by default; Direct Post requires per-video consent",
+    )
+    command.add_argument(
+        "--tiktok-confirm-direct-post",
+        action="store_true",
+        help="Confirm this specific Direct Post after reviewing its preview and metadata",
     )
     command.add_argument(
         "--tiktok-privacy-level",
@@ -98,7 +112,8 @@ def parser() -> argparse.ArgumentParser:
         help="Create, approve, and plan only; make no external calls or video",
     )
     command.add_argument(
-        "--check-auth", action="store_true",
+        "--check-auth",
+        action="store_true",
         help="Validate configuration and Meta access without creating or publishing a job",
     )
     return command
@@ -178,12 +193,8 @@ def _publish_instagram(job_file: Path, post_id: str, args: argparse.Namespace) -
         print(f"Instagram Reel already published; preserving receipt {receipt_path}")
         return
     instagram_user_id = _required_secret("INSTAGRAM_USER_ID")
-    instagram_token = _required_facebook_token(
-        "INSTAGRAM_FACEBOOK_PAGE_ACCESS_TOKEN", "Page"
-    )
-    audio_token = _required_facebook_token(
-        "INSTAGRAM_FACEBOOK_USER_ACCESS_TOKEN", "User"
-    )
+    instagram_token = _required_facebook_token("INSTAGRAM_FACEBOOK_PAGE_ACCESS_TOKEN", "Page")
+    audio_token = _required_facebook_token("INSTAGRAM_FACEBOOK_USER_ACCESS_TOKEN", "User")
     _require_firebase(args)
     publisher = InstagramPublisher(
         instagram_user_id,
@@ -199,9 +210,7 @@ def _publish_instagram(job_file: Path, post_id: str, args: argparse.Namespace) -
         if args.audio_id
         else publisher.trending_audio("music")
     )
-    video_url = deploy_instagram_reel(
-        job_file, post_id, args.firebase_project, args.firebase_site
-    )
+    video_url = deploy_instagram_reel(job_file, post_id, args.firebase_project, args.firebase_site)
     assert publisher is not None
     receipt = publish_reel_post(job_file, post_id, video_url, audio, publisher)
     title = audio.get("title") or audio["audio_id"]
@@ -216,13 +225,25 @@ def _publish_tiktok(job_file: Path, post_id: str, args: argparse.Namespace) -> N
     if receipt_path.exists():
         print(f"TikTok video already submitted; preserving receipt {receipt_path}")
         return
-    privacy_level = args.tiktok_privacy_level.strip()
-    if not privacy_level:
-        raise JobError("TIKTOK_PRIVACY_LEVEL or --tiktok-privacy-level is required")
     publisher = TikTokPublisher(
         _tiktok_access_token(args),
         expected_username=args.tiktok_expected_username,
     )
+    if args.tiktok_delivery_mode == "UPLOAD_DRAFT":
+        receipt = upload_tiktok_draft(job_file, post_id, publisher)
+        print(
+            f"Uploaded daily {TARGET_CITY} TikTok draft for "
+            f"@{receipt['creator_username']}: {receipt['publish_id']} ({receipt['status']}). "
+            "Open the TikTok inbox to review, edit, and publish it."
+        )
+        return
+    if not args.tiktok_confirm_direct_post:
+        raise JobError(
+            "Direct Post requires --tiktok-confirm-direct-post for this specific reviewed video"
+        )
+    privacy_level = args.tiktok_privacy_level.strip()
+    if not privacy_level:
+        raise JobError("--tiktok-privacy-level is required for Direct Post")
     receipt = publish_tiktok_post(
         job_file,
         post_id,
@@ -268,12 +289,8 @@ def _check_tiktok_auth(args: argparse.Namespace) -> dict:
 def check_auth(args: argparse.Namespace) -> tuple[InstagramPublisher, dict]:
     _required_secret("OPENAI_API_KEY")
     instagram_user_id = _required_secret("INSTAGRAM_USER_ID")
-    instagram_token = _required_facebook_token(
-        "INSTAGRAM_FACEBOOK_PAGE_ACCESS_TOKEN", "Page"
-    )
-    audio_token = _required_facebook_token(
-        "INSTAGRAM_FACEBOOK_USER_ACCESS_TOKEN", "User"
-    )
+    instagram_token = _required_facebook_token("INSTAGRAM_FACEBOOK_PAGE_ACCESS_TOKEN", "Page")
+    audio_token = _required_facebook_token("INSTAGRAM_FACEBOOK_USER_ACCESS_TOKEN", "User")
     _require_firebase(args)
     publisher = InstagramPublisher(
         instagram_user_id,
