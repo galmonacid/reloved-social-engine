@@ -54,3 +54,13 @@ def test_validator_requires_launch_location():
     errors = validate_draft(draft, "B_DONOR", "It still worked.")
 
     assert "target_location must equal Milton Keynes" in errors
+
+
+def test_download_cta_is_visible_in_closing_slide_and_caption_for_each_pillar():
+    for pillar in ("A_MACRO", "B_DONOR", "C_FINDER"):
+        draft = build_draft(pillar, "kettle", "moving home", "It still worked.").as_dict()
+        assert draft["creative"]["slides"][-1] == draft["creative"]["cta"]
+        for text in (draft["creative"]["cta"], draft["caption"]):
+            assert "Download ReLoved for iPhone" in text
+            assert "link in bio" in text.lower()
+        assert validate_draft(draft, pillar, "It still worked.") == []

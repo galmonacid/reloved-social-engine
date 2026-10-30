@@ -444,6 +444,7 @@ def upload_tiktok_draft(
             f"TikTok delivery already recorded at {receipt_path}; "
             "a second upload must be explicitly implemented"
         )
+    caption = build_caption(job_file, post_id)
     result = publisher.upload_video_draft(reel_video_path(job_file, post_id))
     receipt = {
         "version": 1,
@@ -452,6 +453,7 @@ def upload_tiktok_draft(
         "creator_username": result["creator_username"],
         "uploaded_at": datetime.now(timezone.utc).isoformat(),
         **result,
+        "caption": caption,
     }
     _atomic_write(receipt_path, receipt)
     return receipt

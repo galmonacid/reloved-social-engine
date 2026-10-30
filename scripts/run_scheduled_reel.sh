@@ -15,6 +15,9 @@ if [[ -f "$PROJECT_DIR/.env" ]]; then
     set +a
 fi
 
+# Resolve the src package even when the virtualenv editable install is missing.
+export PYTHONPATH="$PROJECT_DIR/src${PYTHONPATH:+:$PYTHONPATH}"
+
 mkdir -p "$LOG_DIR"
 cd "$PROJECT_DIR" || exit 1
 
@@ -30,7 +33,7 @@ if [[ "${RELOVED_SCHEDULE_TEST:-0}" == "1" ]]; then
     )
 else
     delay_seconds=$(( RANDOM % 1801 ))
-    run_args=(--force)
+    run_args=(--force --tiktok-delivery-mode UPLOAD_DRAFT)
 fi
 
 {

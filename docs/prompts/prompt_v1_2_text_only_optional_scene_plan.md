@@ -26,7 +26,8 @@ Rules:
 - Include `#MiltonKeynes` and `#MKLocal` in the hashtags.
 - Do not use: trash, apartment, thrift store, dumpster, yard sale, or the dollar symbol.
 - `creative.hook` must equal `creative.slides[0]`.
-- `creative.cta` must equal `creative.slides[5]`.
+- `creative.cta` must equal `creative.slides[5]`: “Download ReLoved for iPhone. Link in bio.”
+- Include “Download ReLoved for iPhone — link in bio.” in the caption.
 - `assets.scene_plan` is optional. When supplied, it contains exactly six values chosen from `FLAT`, `STREET`, and `SHOP`.
 
 ## Inputs
@@ -57,7 +58,7 @@ Rules:
   "caption": "string",
   "hashtags": ["#string"],
   "assets": {
-    "prompt_version": "visual_v1_textless_lock",
+    "prompt_version": "visual_v2_reloved_brand_lock",
     "scene_plan": ["FLAT", "FLAT", "STREET", "STREET", "FLAT", "FLAT"]
   }
 }

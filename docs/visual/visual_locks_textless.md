@@ -1,4 +1,4 @@
-# ReLoved visual locks v1
+# ReLoved visual locks v2
 
 The application builds image prompts itself. The language model never writes an
 image prompt and images must not contain readable words, labels, notes, prices,
@@ -14,17 +14,26 @@ shared paths. They do not depend on landmarks or readable place signage.
 Scene sequences are defined per pillar in
 `reloved_engine.image_prompt_builder`.
 
-For backwards compatibility, `FLAT` remains the scene-plan key, but its visual
-lock represents a typical modest Milton Keynes family home. Interiors are
-comfortably cluttered with the believable accumulation of busy family life—such
-as coats, shoes, toys, laundry, post and crowded shelves—without appearing dirty
-or hoarded. Minimalist, luxury and show-home styling are explicitly excluded so
-unused household items feel natural in the setting.
+Every scene shares the ReLoved brand mood: bright, calm and welcoming, soft
+natural daylight, open shadows, warm off-white and cream, sage and muted olive
+accents, light natural wood and occasional greenery. Keep object colours natural.
+Show care, neighbourly generosity and the pleasure of reuse. Avoid dim interiors,
+muddy browns, sepia or amber casts, heavy grain and guilt-driven waste imagery.
 
-The closing slide has an additional ReLoved mood lock: bright, warm and quietly
-optimistic late-afternoon light, with cream, honey and soft green tones. Visible
-weather must be clear and dry. Cloudy skies, flat grey or blue-grey light,
-gloom, harsh contrast and artificial saturation are explicitly excluded.
+For backwards compatibility, `FLAT` remains the scene-plan key. Its home is
+modest, lived-in and cared for, with a few everyday belongings and clear surfaces
+around the item. Do not request piles of laundry, paperwork or crowded rooms.
+Street scenes favour tidy front gardens and greenery rather than collection bins.
+
+The closing slide adds bright, warm and quietly optimistic late-afternoon light.
+Visible weather is clear and dry; all slides retain the shared brand palette.
+
+## Download call to action
+
+New drafts close with “Download ReLoved for iPhone. Link in bio.” and repeat the
+download invitation in the caption. The local relevance remains in the story and
+caption. Set the social profile link to the download destination before publishing.
+Existing approved jobs and published assets are not rewritten automatically.
 
 ## Cost control
 
@@ -39,7 +48,8 @@ cannot silently select a more expensive tier.
 - Canvas: 1080 × 1920 pixels (9:16).
 - Safe text area: x=90, y=300, width=900, maximum height=520. The 300px top
   inset keeps Reel copy below Instagram's account and audio overlays.
-- Legibility: black rounded rectangle at 45% opacity.
+- Legibility: warm cream rounded card (#F8F7EF) at 96% opacity with deep green
+  text (#1E412C), echoing the App Store palette.
 - Typeface: bold Arial where present, otherwise DejaVu Sans Bold.
 - Size: hook up to 104px; remaining slides up to 76px; never smaller than 58px.
 - Alignment: left. A draft that cannot fit in three lines is rejected rather

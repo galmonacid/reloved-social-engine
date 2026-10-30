@@ -172,6 +172,11 @@ def test_tiktok_draft_receipt_is_idempotent(tmp_path):
 
     receipt = upload_tiktok_draft(job_file, post_id, Publisher())
     assert receipt["delivery_mode"] == "UPLOAD_DRAFT"
+    from reloved_engine.instagram import build_caption
+
+    assert receipt["caption"] == build_caption(job_file, post_id)
+    saved_receipt = json.loads((video.parent.parent / "tiktok_publication.json").read_text())
+    assert saved_receipt["caption"] == receipt["caption"]
 
     with pytest.raises(JobError, match="already recorded"):
         upload_tiktok_draft(job_file, post_id, Publisher())

@@ -47,7 +47,7 @@ class DraftCreative:
             },
             "caption": self.caption,
             "hashtags": self.hashtags,
-            "assets": {"prompt_version": "visual_v1_textless_lock", "scene_plan": self.scene_plan},
+            "assets": {"prompt_version": "visual_v2_reloved_brand_lock", "scene_plan": self.scene_plan},
         }
 
 
@@ -73,7 +73,7 @@ def build_draft(pillar: Pillar, object_name: str, context: str, hook: str) -> Dr
             "That is better for my wallet too.",
         ],
     }[pillar]
-    cta = f"Find or pass it on in {TARGET_CITY} with ReLoved."
+    cta = "Download ReLoved for iPhone. Link in bio."
     return DraftCreative(
         pillar=pillar,
         hook=hook,
@@ -84,7 +84,7 @@ def build_draft(pillar: Pillar, object_name: str, context: str, hook: str) -> Dr
         caption=(
             f"A useful {object_name} can have a next home.\n"
             f"Pass it on in {TARGET_CITY}, free of charge.\n"
-            "ReLoved makes room for what matters."
+            "Download ReLoved for iPhone — link in bio."
         ),
         hashtags=["#ReLoved", TARGET_HASHTAG, "#MKLocal", "#Reuse", "#GiveAway"],
         scene_plan={

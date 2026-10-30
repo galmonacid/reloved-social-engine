@@ -9,10 +9,20 @@ from reloved_engine.market_config import TARGET_CITY
 
 Scene = str
 
+BRAND_MOOD_LOCK = (
+    "ReLoved visual identity throughout: bright, calm and welcoming, with soft natural daylight, "
+    "open shadows, warm off-white and cream backgrounds, sage and muted olive accents, light "
+    "natural wood and occasional greenery. Keep skin and object colours true to life. "
+    "Express care, neighbourly generosity and the pleasure of giving useful things a second life. "
+    "Use a clear focal object with breathing room and a few everyday details. "
+    "Avoid dim rooms, muddy browns, sepia or amber casts, blue-grey light, heavy grain, harsh "
+    "contrast, visual clutter, piles of laundry or paperwork, and guilt-driven waste imagery. "
+)
+
 STREET_LOCK = (
     f"Casual iPhone photo in a typical {TARGET_CITY} residential neighbourhood, portrait 9:16. "
-    "Natural overcast British daylight, realistic phone camera grain, eye-level framing, "
-    "a mix of red-brick housing and modern estates, parked cars, wheelie bins, broad pavements, "
+    "Bright, soft British daylight, subtle phone-camera texture, eye-level framing, "
+    "a mix of red-brick housing and modern estates, tidy front gardens, broad pavements, "
     "green verges and a glimpse of a redway-style shared path. "
     "Authentic lived-in feel. Not staged. Not cinematic. No AI-art style. No exaggerated colours. "
     "No American elements. No readable text, logos, labels, signs, notes, receipts or prices; "
@@ -20,11 +30,10 @@ STREET_LOCK = (
 )
 HOME_LOCK = (
     f"Casual iPhone photo inside a typical modest {TARGET_CITY} family home, portrait 9:16. "
-    "Natural daylight through a white UPVC window, realistic phone camera grain, practical mixed "
-    "furniture and warm, ordinary decor. The home is comfortably cluttered with believable signs "
-    "of busy family life: coats and shoes in the hallway, toys, a laundry basket, post and crowded "
-    "shelves, suggesting accumulated belongings and limited storage without looking dirty or "
-    "hoarded. Authentic and lived-in, never minimalist, luxurious or styled like a show home. "
+    "Soft daylight through a white UPVC window, subtle phone-camera texture, practical mixed "
+    "furniture, light wood and warm off-white decor with soft green accents. The home feels "
+    "lived-in and cared for, with a few everyday belongings and clear surfaces around the item. "
+    "Modest and attainable, never luxurious or styled like a show home. "
     "Not staged. Not cinematic. No AI-art style. No exaggerated colours. No American elements. "
     "No readable text, logos, labels, signs, notes, receipts or prices; any incidental writing is "
     "blurred and unreadable. "
@@ -32,8 +41,8 @@ HOME_LOCK = (
 SHOP_LOCK = (
     f"Casual iPhone photo inside a small {TARGET_CITY} charity shop or modest shop aisle, "
     "portrait 9:16. "
-    "Natural indoor lighting, realistic phone camera grain, everyday shelves and a slightly cluttered "
-    "but authentic atmosphere. Not staged. Not cinematic. No AI-art style. No exaggerated colours. "
+    "Soft natural indoor lighting, subtle phone-camera texture, well-kept everyday shelves and a "
+    "welcoming, browsable atmosphere. Not staged. Not cinematic. No AI-art style. No exaggerated colours. "
     "No American elements. No readable text, logos, labels, signs, notes, receipts or prices; "
     "any incidental writing is blurred and unreadable. "
 )
@@ -42,7 +51,7 @@ LOCKS = {"STREET": STREET_LOCK, "FLAT": HOME_LOCK, "SHOP": SHOP_LOCK}
 
 CLOSING_LIGHT_LOCK = (
     "Closing-slide mood: bright, warm and quietly optimistic, expressing the pleasure of an item "
-    "being loved again. Use clean late-afternoon daylight, gentle warmth in cream, honey and soft "
+    "being loved again. Use clean late-afternoon daylight, gentle warmth in cream, sage and soft "
     "green tones, natural skin and object colours, soft open shadows and an airy background. If the "
     "weather is visible, it is clear and dry. Avoid cloudy skies, flat grey light, blue-grey colour "
     "casts, gloom, harsh contrast, oversaturation or a polished advertising look. "
@@ -56,8 +65,8 @@ DEFAULT_SCENES: dict[Pillar, list[Scene]] = {
 
 BEATS: dict[Pillar, list[str]] = {
     "A_MACRO": [
-        "Several ordinary, still-usable household items near collection bins, including a usable {object_name}.",
-        "A close casual view of a usable {object_name} that has been left behind.",
+        "A cared-for, usable {object_name} ready to pass on beside a tidy front garden.",
+        "A close casual view of a usable {object_name} ready for a new owner.",
         "A used {object_name} at home, clearly functional and naturally placed.",
         "A {object_name} placed neatly by a front gate as if ready to pass on, with no note or sign.",
         "The {object_name} in another ordinary home setting, suggesting it has a next use.",
@@ -66,7 +75,7 @@ BEATS: dict[Pillar, list[str]] = {
     "B_DONOR": [
         "A used but functional {object_name} in a normal home setting.",
         "A closer view of the {object_name}, with normal wear but clearly not broken.",
-        "The {object_name} sitting unused among the belongings in the family home, casually framed.",
+        "The {object_name} sitting unused on a clear surface in the family home, casually framed.",
         "The {object_name} by a hallway or front door during an ordinary clear-out.",
         (
             f"The {{object_name}} placed neatly outside a {TARGET_CITY} home for someone to take, "
@@ -99,12 +108,12 @@ def build_image_prompts(
     if len(scenes) != 6 or any(scene not in LOCKS for scene in scenes):
         raise ValueError("scene_plan must contain six values from FLAT, STREET, SHOP")
     prompts = [
-        f"{LOCKS[scene]}Main focus: {beat.format(object_name=object_name)}"
+        f"{LOCKS[scene]}{BRAND_MOOD_LOCK}Main focus: {beat.format(object_name=object_name)}"
         for scene, beat in zip(scenes, BEATS[pillar])
     ]
     final_beat = BEATS[pillar][-1].format(object_name=object_name)
     final_scene_lock = LOCKS[scenes[-1]].replace(
-        "Natural overcast British daylight", "Bright, clear late-afternoon British daylight"
+        "Bright, soft British daylight", "Bright, clear late-afternoon British daylight"
     )
-    prompts[-1] = f"{final_scene_lock}{CLOSING_LIGHT_LOCK}Main focus: {final_beat}"
+    prompts[-1] = f"{final_scene_lock}{BRAND_MOOD_LOCK}{CLOSING_LIGHT_LOCK}Main focus: {final_beat}"
     return prompts

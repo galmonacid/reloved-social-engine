@@ -15,7 +15,9 @@ REEL_TOP_SAFE_AREA = 300
 BOX = (90, REEL_TOP_SAFE_AREA, 990, 820)
 INSTAGRAM_CANVAS = (1080, 1350)
 INSTAGRAM_BOX = (90, 110, 990, 630)
-PANEL_ALPHA = 115  # 45% opaque black, per the visual lock.
+PANEL_ALPHA = 245
+PANEL_COLOUR = (248, 247, 239)  # Warm cream, echoing the App Store artwork.
+TEXT_COLOUR = (30, 65, 44)  # Deep green for accessible contrast on cream.
 FONT_CANDIDATES = (
     "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -78,19 +80,17 @@ def _draw_copy(
     box_height = max(120, text_height + 56)
     left, top, right, _ = box
     bottom = top + box_height
-    # Draw the translucent panel on a separate layer, then composite it. Drawing
-    # it straight onto ``canvas`` replaces its alpha channel; subsequent RGB
-    # export would make the intended translucent panel solid black.
+    # Composite the near-opaque cream card to preserve contrast over any photograph.
     panel = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     ImageDraw.Draw(panel).rounded_rectangle(
-        (left, top, right, bottom), radius=28, fill=(0, 0, 0, PANEL_ALPHA)
+        (left, top, right, bottom), radius=28, fill=(*PANEL_COLOUR, PANEL_ALPHA)
     )
     canvas.alpha_composite(panel)
 
     draw = ImageDraw.Draw(canvas, "RGBA")
     y = top + 28
     for line in lines:
-        draw.text((left + 34, y), line, font=font, fill=(255, 255, 255, 255))
+        draw.text((left + 34, y), line, font=font, fill=(*TEXT_COLOUR, 255))
         y += line_height
 
 

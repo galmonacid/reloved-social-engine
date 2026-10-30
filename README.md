@@ -239,7 +239,9 @@ export TIKTOK_EXPECTED_USERNAME="relovedgiveandfind"
 The runner queries current creator information before every upload, refuses a
 token for another username, sends the video to the creator's TikTok inbox, and
 records the result in `tiktok_publication.json`. The creator completes the
-caption, disclosure, privacy, and interaction selections in TikTok. Comments,
+caption, disclosure, privacy, and interaction selections in TikTok. The receipt's
+`caption` field contains the same caption and hashtags used for the Instagram
+Reel; copy it into the TikTok draft when publishing. Comments,
 Duet, and Stitch for the optional Direct Post mode default off; enable them per run with
 `--tiktok-allow-comments`, `--tiktok-allow-duet`, and
 `--tiktok-allow-stitch`. ReLoved is marked as the creator's own promoted
