@@ -190,3 +190,188 @@ Verified Instagram account: relovedgiveandfind
 Published daily Milton Keynes Instagram Reel with audio Desde Que Te Vi (Since I Saw You): https://www.instagram.com/reel/DfF1q7lDDid/
 Uploaded daily Milton Keynes TikTok draft for @relovedgiveandfind: v_inbox_file~v2.7702185205137885206 (PROCESSING_UPLOAD). Open the TikTok inbox to review, edit, and publish it.
 [Thu Oct 29 20:18:41 GMT 2026] Script finished with status 0.
+[Sun Nov  1 18:45:00 GMT 2026] Scheduled run started; waiting 753 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+TikTok publication failed: TikTok API request failed: Expecting value: line 1 column 1 (char 0)
+Error: TikTok: TikTok API request failed: Expecting value: line 1 column 1 (char 0)
+Created, approved, and planned: daily-2026-11-01-13c8b69b-1 (jobs/2026-11-01/assets/daily-2026-11-01-13c8b69b-1/image_prompts.json)
+Rendered 6 raw images, 6 final slides, and Reel video jobs/2026-11-01/assets/daily-2026-11-01-13c8b69b-1/reel/reel.mp4
+Verified Instagram account: relovedgiveandfind
+Published daily Milton Keynes Instagram Reel with audio Ghouls Night Out: https://www.instagram.com/reel/DfNbjeGACjD/
+[Sun Nov  1 18:59:24 GMT 2026] Script finished with status 2.
+[Tue Nov  3 19:45:05 GMT 2026] Scheduled run started; waiting 720 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Created, approved, and planned: daily-2026-11-03-483c73d8-1 (jobs/2026-11-03/assets/daily-2026-11-03-483c73d8-1/image_prompts.json)
+Rendered 6 raw images, 6 final slides, and Reel video jobs/2026-11-03/assets/daily-2026-11-03-483c73d8-1/reel/reel.mp4
+Verified Instagram account: relovedgiveandfind
+Published daily Milton Keynes Instagram Reel with audio Ghouls Night Out: https://www.instagram.com/reel/DfSr8lRlMiF/
+Uploaded daily Milton Keynes TikTok draft for @relovedgiveandfind: v_inbox_file~v2.7704036693967652886 (PROCESSING_UPLOAD). Open the TikTok inbox to review, edit, and publish it.
+[Tue Nov  3 20:04:06 GMT 2026] Script finished with status 0.
+[Wed Nov  4 19:45:04 GMT 2026] Scheduled run started; waiting 139 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Created, approved, and planned: daily-2026-11-04-1a367af6-1 (jobs/2026-11-04/assets/daily-2026-11-04-1a367af6-1/image_prompts.json)
+Rendered 6 raw images, 6 final slides, and Reel video jobs/2026-11-04/assets/daily-2026-11-04-1a367af6-1/reel/reel.mp4
+Verified Instagram account: relovedgiveandfind
+Published daily Milton Keynes Instagram Reel with audio Cooking: https://www.instagram.com/reel/DfVPvSzHIMM/
+Uploaded daily Milton Keynes TikTok draft for @relovedgiveandfind: v_inbox_file~v2.7704405464540760086 (SEND_TO_USER_INBOX). Open the TikTok inbox to review, edit, and publish it.
+[Wed Nov  4 19:50:23 GMT 2026] Script finished with status 0.
+[Thu Nov  5 19:45:01 GMT 2026] Scheduled run started; waiting 764 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Created, approved, and planned: daily-2026-11-05-d660c4ef-1 (jobs/2026-11-05/assets/daily-2026-11-05-d660c4ef-1/image_prompts.json)
+Rendered 6 raw images, 6 final slides, and Reel video jobs/2026-11-05/assets/daily-2026-11-05-d660c4ef-1/reel/reel.mp4
+Verified Instagram account: relovedgiveandfind
+Published daily Milton Keynes Instagram Reel with audio Holiday Bells: https://www.instagram.com/reel/DfX1nwviBcM/
+Uploaded daily Milton Keynes TikTok draft for @relovedgiveandfind: v_inbox_file~v2.7704779126527281174 (PROCESSING_UPLOAD). Open the TikTok inbox to review, edit, and publish it.
+[Thu Nov  5 20:04:50 GMT 2026] Script finished with status 0.
+[Sun Nov  8 18:45:01 GMT 2026] Scheduled run started; waiting 1143 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+TikTok publication failed: TikTok video upload failed: 500 Server Error: Internal Server Error for url: https://open-upload-i18n.tiktokapis.com/upload?upload_id=7705878919182321686&upload_token=1f58afb1-66eb-e7bc-2397-473796740e17
+Error: TikTok: TikTok video upload failed: 500 Server Error: Internal Server Error for url: https://open-upload-i18n.tiktokapis.com/upload?upload_id=7705878919182321686&upload_token=1f58afb1-66eb-e7bc-2397-473796740e17
+Created, approved, and planned: daily-2026-11-08-7c3361d4-1 (jobs/2026-11-08/assets/daily-2026-11-08-7c3361d4-1/image_prompts.json)
+Rendered 6 raw images, 6 final slides, and Reel video jobs/2026-11-08/assets/daily-2026-11-08-7c3361d4-1/reel/reel.mp4
+Verified Instagram account: relovedgiveandfind
+Published daily Milton Keynes Instagram Reel with audio Holiday Bells: https://www.instagram.com/reel/Dffd5ylnG0l/
+[Sun Nov  8 19:06:10 GMT 2026] Script finished with status 2.
+[Tue Nov 10 19:45:01 GMT 2026] Scheduled run started; waiting 975 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}
+Created, approved, and planned: daily-2026-11-10-3b0e564f-1 (jobs/2026-11-10/assets/daily-2026-11-10-3b0e564f-1/image_prompts.json)
+[Tue Nov 10 20:01:22 GMT 2026] Script finished with status 2.
+[Wed Nov 11 19:45:05 GMT 2026] Scheduled run started; waiting 1117 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}
+Created, approved, and planned: daily-2026-11-11-3dd1abd0-1 (jobs/2026-11-11/assets/daily-2026-11-11-3dd1abd0-1/image_prompts.json)
+[Wed Nov 11 20:03:48 GMT 2026] Script finished with status 2.
+[Thu Nov 12 19:45:05 GMT 2026] Scheduled run started; waiting 1129 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}
+Created, approved, and planned: daily-2026-11-12-7bd8d820-1 (jobs/2026-11-12/assets/daily-2026-11-12-7bd8d820-1/image_prompts.json)
+[Thu Nov 12 20:03:59 GMT 2026] Script finished with status 2.
+[Sun Nov 15 18:45:02 GMT 2026] Scheduled run started; waiting 1645 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}
+Created, approved, and planned: daily-2026-11-15-b2754fcf-1 (jobs/2026-11-15/assets/daily-2026-11-15-b2754fcf-1/image_prompts.json)
+[Sun Nov 15 19:12:32 GMT 2026] Script finished with status 2.
+[Tue Nov 17 19:45:04 GMT 2026] Scheduled run started; waiting 1471 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}
+Created, approved, and planned: daily-2026-11-17-9cdcaf52-1 (jobs/2026-11-17/assets/daily-2026-11-17-9cdcaf52-1/image_prompts.json)
+[Tue Nov 17 20:09:41 GMT 2026] Script finished with status 2.
+[Wed Nov 18 19:45:01 GMT 2026] Scheduled run started; waiting 761 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}
+Created, approved, and planned: daily-2026-11-18-f294a267-1 (jobs/2026-11-18/assets/daily-2026-11-18-f294a267-1/image_prompts.json)
+[Wed Nov 18 19:57:47 GMT 2026] Script finished with status 2.
+[Thu Nov 19 19:45:04 GMT 2026] Scheduled run started; waiting 917 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}
+Created, approved, and planned: daily-2026-11-19-7f1a53bc-1 (jobs/2026-11-19/assets/daily-2026-11-19-7f1a53bc-1/image_prompts.json)
+[Thu Nov 19 20:00:27 GMT 2026] Script finished with status 2.
+[Sun Nov 22 18:45:05 GMT 2026] Scheduled run started; waiting 1778 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}
+Created, approved, and planned: daily-2026-11-22-eadf04c3-1 (jobs/2026-11-22/assets/daily-2026-11-22-eadf04c3-1/image_prompts.json)
+[Sun Nov 22 19:14:48 GMT 2026] Script finished with status 2.
+[Tue Nov 24 19:45:05 GMT 2026] Scheduled run started; waiting 666 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-11-24-dfc559fe-1 (jobs/2026-11-24/assets/daily-2026-11-24-dfc559fe-1/image_prompts.json)
+[Tue Nov 24 19:56:13 GMT 2026] Script finished with status 2.
+[Wed Nov 25 19:45:04 GMT 2026] Scheduled run started; waiting 1547 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-11-25-447be22e-1 (jobs/2026-11-25/assets/daily-2026-11-25-447be22e-1/image_prompts.json)
+[Wed Nov 25 20:10:53 GMT 2026] Script finished with status 2.
+[Thu Nov 26 19:45:01 GMT 2026] Scheduled run started; waiting 1102 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-11-26-ed05ae2a-1 (jobs/2026-11-26/assets/daily-2026-11-26-ed05ae2a-1/image_prompts.json)
+[Thu Nov 26 20:03:24 GMT 2026] Script finished with status 2.
+[Sun Nov 29 18:45:02 GMT 2026] Scheduled run started; waiting 915 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-11-29-317f314d-1 (jobs/2026-11-29/assets/daily-2026-11-29-317f314d-1/image_prompts.json)
+[Sun Nov 29 19:00:19 GMT 2026] Script finished with status 2.
+[Tue Dec  1 19:45:02 GMT 2026] Scheduled run started; waiting 932 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-12-01-02bc0c5d-1 (jobs/2026-12-01/assets/daily-2026-12-01-02bc0c5d-1/image_prompts.json)
+[Tue Dec  1 20:00:36 GMT 2026] Script finished with status 2.
+[Wed Dec  2 19:45:01 GMT 2026] Scheduled run started; waiting 786 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-12-02-d162dc1b-1 (jobs/2026-12-02/assets/daily-2026-12-02-d162dc1b-1/image_prompts.json)
+[Wed Dec  2 19:58:08 GMT 2026] Script finished with status 2.
+[Thu Dec  3 19:45:03 GMT 2026] Scheduled run started; waiting 1649 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-12-03-b7fc3407-1 (jobs/2026-12-03/assets/daily-2026-12-03-b7fc3407-1/image_prompts.json)
+[Thu Dec  3 20:12:34 GMT 2026] Script finished with status 2.
+[Sun Dec  6 18:45:02 GMT 2026] Scheduled run started; waiting 218 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-12-06-9e443ee3-1 (jobs/2026-12-06/assets/daily-2026-12-06-9e443ee3-1/image_prompts.json)
+[Sun Dec  6 18:48:41 GMT 2026] Script finished with status 2.
+[Tue Dec  8 19:45:01 GMT 2026] Scheduled run started; waiting 1308 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-12-08-c912491b-1 (jobs/2026-12-08/assets/daily-2026-12-08-c912491b-1/image_prompts.json)
+[Tue Dec  8 20:06:50 GMT 2026] Script finished with status 2.
+[Wed Dec  9 19:45:00 GMT 2026] Scheduled run started; waiting 349 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-12-09-53e57b3c-1 (jobs/2026-12-09/assets/daily-2026-12-09-53e57b3c-1/image_prompts.json)
+[Wed Dec  9 19:50:51 GMT 2026] Script finished with status 2.
+[Thu Dec 10 19:45:04 GMT 2026] Scheduled run started; waiting 829 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-12-10-5ed0c402-1 (jobs/2026-12-10/assets/daily-2026-12-10-5ed0c402-1/image_prompts.json)
+[Thu Dec 10 19:58:54 GMT 2026] Script finished with status 2.
+[Sun Dec 13 18:45:00 GMT 2026] Scheduled run started; waiting 1438 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-12-13-e0cea9c2-1 (jobs/2026-12-13/assets/daily-2026-12-13-e0cea9c2-1/image_prompts.json)
+[Sun Dec 13 19:09:00 GMT 2026] Script finished with status 2.
+[Tue Dec 15 19:45:03 GMT 2026] Scheduled run started; waiting 1147 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-12-15-c9f0f10b-1 (jobs/2026-12-15/assets/daily-2026-12-15-c9f0f10b-1/image_prompts.json)
+[Tue Dec 15 20:04:12 GMT 2026] Script finished with status 2.
+[Wed Dec 16 19:45:01 GMT 2026] Scheduled run started; waiting 1226 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-12-16-a73ec7ea-1 (jobs/2026-12-16/assets/daily-2026-12-16-a73ec7ea-1/image_prompts.json)
+[Wed Dec 16 20:05:28 GMT 2026] Script finished with status 2.
+[Thu Dec 17 19:45:05 GMT 2026] Scheduled run started; waiting 1696 seconds.
+/Users/guillermo/Developer/ReLoved Social Engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Error: Image generation failed for source slide 1: Error code: 401 - {'error': {'message': 'Your API key has expired. Create a new API key to continue.', 'type': 'invalid_request_error', 'code': 'expired_secret_key', 'param': None}, 'status': 401}
+Created, approved, and planned: daily-2026-12-17-440cab66-1 (jobs/2026-12-17/assets/daily-2026-12-17-440cab66-1/image_prompts.json)
+[Thu Dec 17 20:13:22 GMT 2026] Script finished with status 2.
